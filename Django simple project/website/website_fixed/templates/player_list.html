@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Player List{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <div class="section-heading">
+        <div>
+            <h1>All Players</h1>
+            <p class="subtle">Read, update, or delete any player from this table.</p>
+        </div>
+        <a class="btn" href="{% url 'add_player' %}">Add New Player</a>
+    </div>
+
+    {% if players %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Date Joined</th>
+                <th>Position</th>
+                <th>Salary / Payment</th>
+                <th>Contact Person</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for player in players %}
+            <tr>
+                <td>{{ player.id }}</td>
+                <td>{{ player.name }}</td>
+                <td>{{ player.dateJoined }}</td>
+                <td>{{ player.position }}</td>
+                <td>${{ player.salaryPayment }}</td>
+                <td>{{ player.contactPerson }}</td>
+                <td>
+                    <div class="table-actions">
+                        <a class="mini-btn" href="{% url 'player_detail' player.id %}">Read</a>
+                        <a class="mini-btn" href="{% url 'update_player' player.id %}">Update</a>
+                        <a class="mini-btn delete" href="{% url 'delete_player' player.id %}">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty-state">There are no saved players yet. Click "Add New Player" to create one.</p>
+    {% endif %}
+</section>
+{% endblock %}

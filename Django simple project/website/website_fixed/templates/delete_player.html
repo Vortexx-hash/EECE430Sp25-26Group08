@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Player{% endblock %}
+
+{% block content %}
+<section class="confirm-panel">
+    <h1>Delete Player</h1>
+    <p>
+        Are you sure you want to delete <strong>{{ player.name }}</strong> from the
+        Voley Player List?
+    </p>
+    <p class="subtle">
+        This action removes the player record from the database.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="button-row">
+            <button class="btn danger" type="submit">Yes, Delete</button>
+            <a class="btn secondary" href="{% url 'player_list' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Player Details{% endblock %}
+
+{% block content %}
+<section class="detail-panel">
+    <div class="section-heading">
+        <div>
+            <h1>Player Details</h1>
+            <p class="subtle">Read the full saved information for this player.</p>
+        </div>
+        <a class="btn secondary" href="{% url 'player_list' %}">Back to List</a>
+    </div>
+
+    <div class="detail-grid">
+        <div class="detail-card">
+            <h3>Id</h3>
+            <p>{{ player.id }}</p>
+        </div>
+        <div class="detail-card">
+            <h3>Name</h3>
+            <p>{{ player.name }}</p>
+        </div>
+        <div class="detail-card">
+            <h3>Date Joined</h3>
+            <p>{{ player.dateJoined }}</p>
+        </div>
+        <div class="detail-card">
+            <h3>Position</h3>
+            <p>{{ player.position }}</p>
+        </div>
+        <div class="detail-card">
+            <h3>Salary / Payment</h3>
+            <p>${{ player.salaryPayment }}</p>
+        </div>
+        <div class="detail-card">
+            <h3>Contact Person</h3>
+            <p>{{ player.contactPerson }}</p>
+        </div>
+    </div>
+
+    <div class="button-row">
+        <a class="btn" href="{% url 'update_player' player.id %}">Update Player</a>
+        <a class="btn danger" href="{% url 'delete_player' player.id %}">Delete Player</a>
+    </div>
+</section>
+{% endblock %}

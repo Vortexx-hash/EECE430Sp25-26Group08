@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<section class="form-panel">
+    <h1>{{ page_title }}</h1>
+    <p class="subtle">Fill in the player information below and submit the form.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-grid">
+            {% for field in form %}
+            <div class="field{% if field.name == 'contactPerson' %} full-width{% endif %}">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <div class="error-text">{{ field.errors|striptags }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="button-row">
+            <button class="btn" type="submit">{{ button_text }}</button>
+            <a class="btn secondary" href="{% url 'player_list' %}">Back to List</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+new_env/
+vendor/
+__pycache__/
+*.py[cod]
+*.pyo
+.idea/
+.vscode/
+.git/
+.gitignore
